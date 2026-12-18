@@ -11,9 +11,9 @@
 <p align="center"><code>@fox_dream/dsh-freehand</code> · DeepSeek Harness 独立插件</p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@fox_dream/dsh-freehand"><img alt="npm" src="https://img.shields.io/npm/v/%40fox_dream%2Fdsh-freehand?style=for-the-badge&color=0E9FD8"></a>
   <img alt="DeepSeek Harness 0.3.0-rc.1" src="https://img.shields.io/badge/DeepSeek_Harness-0.3.0--rc.1-3A78FF?style=for-the-badge">
-  <img alt="Version 0.3.2" src="https://img.shields.io/badge/version-0.3.2-E08A3C?style=for-the-badge">
-  <img alt="Status experimental" src="https://img.shields.io/badge/status-experimental-6B7280?style=for-the-badge">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-546a80?style=for-the-badge"></a>
 </p>
 
 **把 [FreeHand](https://github.com/microsoft/FreeHand) 的极简智能体运行框架（Harness）移植为 DeepSeek Harness（DSH）独立插件。**
@@ -49,10 +49,16 @@ FreeHand 的思路很直接：给模型一个 Shell、一份自己的记忆和�
 - **适用宿主**：DSH `^0.3.0-rc.1`，见 [package.json](package.json)。
 - **Bundle 声明**：插件通过 `"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }` 自动加入 `preset-freehand` 和 `@fox_dream/dsh-freehand`。
 
-在 DSH 的 profile 中直接从 npm 安装（以 Web Profile 为例），然后重启 DSH：
+在 DSH 的 profile 中直接从 [npm](https://www.npmjs.com/package/@fox_dream/dsh-freehand) 安装（以 Web Profile 为例），然后重启 DSH：
 
 ```bash
 dsh plugin --profile web add @fox_dream/dsh-freehand
+```
+
+卸载：
+
+```bash
+dsh plugin --profile web remove @fox_dream/dsh-freehand
 ```
 
 也可以本地目录加载：
