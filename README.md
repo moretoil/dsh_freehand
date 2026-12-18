@@ -8,7 +8,7 @@
 
 <h1 align="center">DSH_freehand: 把决定权交给模型</h1>
 
-<p align="center"><code>@local/dsh-freehand</code> · DeepSeek Harness 独立插件</p>
+<p align="center"><code>@fox_dream/dsh-freehand</code> · DeepSeek Harness 独立插件</p>
 
 <p align="center">
   <img alt="DeepSeek Harness 0.3.0-rc.1" src="https://img.shields.io/badge/DeepSeek_Harness-0.3.0--rc.1-3A78FF?style=for-the-badge">
@@ -46,12 +46,16 @@ FreeHand 的思路很直接：给模型一个 Shell、一份自己的记忆和�
 
 ## 安装与启用
 
-目前插件以本地目录的形式加载，还没有发布到 npm。
-
 - **适用宿主**：DSH `^0.3.0-rc.1`，见 [package.json](package.json)。
-- **Bundle 声明**：插件通过 `"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }` 自动加入 `preset-freehand` 和 `@local/dsh-freehand`。
+- **Bundle 声明**：插件通过 `"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }` 自动加入 `preset-freehand` 和 `@fox_dream/dsh-freehand`。
 
-在 DSH 的 profile 中引入本地目录，然后重新加载或重启 DSH。下面以 Web Profile 为例：
+在 DSH 的 profile 中直接从 npm 安装（以 Web Profile 为例），然后重启 DSH：
+
+```bash
+dsh plugin --profile web add @fox_dream/dsh-freehand
+```
+
+也可以本地目录加载：
 
 ```powershell
 # Windows 示例；将路径替换为本地 DSH_freehand 目录
@@ -101,7 +105,7 @@ DSH 负责模型调用、主循环、Session、权限这些运行设施。插件
 DSH_freehand/
 ├── cordis.patch.yml    # FreeHand 预设与压缩装配
 ├── index.js            # 插件入口：提示词变量与 Agent 生命周期绑定
-├── package.json        # @local/dsh-freehand 清单与 DSH bundle 声明
+├── package.json        # @fox_dream/dsh-freehand 清单与 DSH bundle 声明
 ├── src/
 │   ├── harness.js      # 工具隔离、目录迁移、编辑提交、事务回滚与状态行
 │   ├── transcript.js   # 副本编解码、来源保护、summary_of 校验与合并

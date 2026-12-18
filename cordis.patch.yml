@@ -46,5 +46,5 @@
               - id: command-compact
                 name: '@deepseek-ai/dsh-command-compact'
     - id: dsh-freehand-harness
-      name: '@local/dsh-freehand'
+      name: '@fox_dream/dsh-freehand'
       config: {}

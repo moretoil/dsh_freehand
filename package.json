@@ -1,8 +1,21 @@
 {
-  "name": "@local/dsh-freehand",
+  "name": "@fox_dream/dsh-freehand",
   "version": "0.3.2",
-  "private": true,
   "description": "在 DeepSeek Harness 中运行 FreeHand 式编码智能体。",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "freehand"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moretoil/dsh_freehand.git"
+  },
+  "homepage": "https://github.com/moretoil/dsh_freehand#readme",
+  "bugs": {
+    "url": "https://github.com/moretoil/dsh_freehand/issues"
+  },
   "type": "module",
   "exports": {
     ".": "./index.js",
