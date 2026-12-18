@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / DSH plugin build output
+node_modules/
+dist/
+coverage/
+
+# Local configuration and runtime state
+.env
+.env.*
+!.env.example
+*.local
+.dsh/
+.freehand/
+.freehand-test-*/
+.state/
+*.log
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

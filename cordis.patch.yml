@@ -1,0 +1,50 @@
+- insert:
+    - id: preset-freehand
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: freehand
+        name: FreeHand
+        description: 以 FreeHand 的极简方式工作，使用一个 Shell 工具自行管理上下文。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                You are a coding agent. Use {{freehand_shell_name}} within the session permissions. You decide how to solve the task and when to trim context.
+
+                {{freehand_memory}}
+
+                Harness notes report context, usage and time. When done, reply without tools and say what you produced and where.
+              complete: true
+              includeRuntimeContext: false
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+            config:
+              enableRunInBackground: false
+              promoteOnTimeout: false
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+            config:
+              enableRunInBackground: false
+              promoteOnTimeout: false
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+                config:
+                  thresholdRatio: 0.95
+                  headroomTokens: 2048
+                  retainRatio: 0.16
+                  maxTokens: 4096
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+    - id: dsh-freehand-harness
+      name: '@local/dsh-freehand'
+      config: {}

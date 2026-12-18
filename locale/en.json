@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "FreeHand",
+    "description": "Adds a FreeHand preset with one foreground shell, an editable and summarizable working transcript, and per-step context and token feedback."
+  }
+}
